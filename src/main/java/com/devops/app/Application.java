@@ -16,7 +16,7 @@ public class Application {
 
     @GetMapping("/")
     public String home() {
-        return "DevOps CI/CD Pipeline is Running Successfully!";
+        return "Welcome to my Automated DevOps CI/CD Pipeline!";
     }
 
     @GetMapping("/health")
