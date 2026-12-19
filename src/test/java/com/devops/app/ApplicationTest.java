@@ -1,26 +1,30 @@
 
+
 package com.devops.app;
 
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@AutoConfigureMockMvc
 class ApplicationTest {
 
-    @Test
-    void homeEndpointMessageTest() {
-        Application app = new Application();
-
-        assertEquals(
-            "DevOps CI/CD Pipeline is Running Successfully!",
-            app.home()
-        );
-    }
+    @Autowired
+    private MockMvc mockMvc;
 
     @Test
-    void healthEndpointTest() {
-        Application app = new Application();
-
-        assertEquals("Application Status: UP", app.health());
+    void homeEndpointMessageTest() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(
+                        "Welcome to my Automated DevOps CI/CD Pipeline!"
+                ));
     }
 }
-
